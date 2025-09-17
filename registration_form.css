@@ -1,0 +1,147 @@
+/* Simple, modern responsive form CSS */
+/* Put this in registration_form.css and ensure the HTML links to it */
+
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --danger: #e11d48;
+  --radius: 12px;
+  --max-width: 520px;
+  --gap: 14px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,var(--bg),#eef2f6);
+  padding:28px;
+}
+
+.container{
+  width:100%;
+  max-width:var(--max-width);
+}
+
+/* Card / form */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow: 0 8px 24px rgba(16,24,40,0.08);
+  padding:24px;
+}
+
+.form-card{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* Title */
+.title{
+  margin:0 0 6px 0;
+  font-size:1.35rem;
+  letter-spacing:-0.2px;
+}
+
+/* Row layout for two-column fields */
+.row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:var(--gap);
+}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr}
+}
+
+/* Field */
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+label{font-size:0.9rem;color:var(--muted)}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+textarea{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #e6e9ef;
+  font-size:0.95rem;
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+  background:transparent;
+}
+input:focus, textarea:focus{
+  border-color: rgba(37,99,235,0.9);
+  box-shadow: 0 6px 18px rgba(37,99,235,0.06);
+}
+
+/* Fieldset inline (radios) */
+.fieldset-inline{
+  border: none;
+  padding: 0;
+  margin: 0;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.fieldset-inline legend{font-size:0.9rem;color:var(--muted);margin-right:6px}
+.radio{font-size:0.95rem}
+.radio input{margin-right:6px}
+
+/* Checkbox (terms) */
+.checkbox{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:0.95rem;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  border: none;
+  font-weight:600;
+  font-size:0.95rem;
+}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),#1e40af);
+  color:#fff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+.btn.primary:active{transform:translateY(1px)}
+
+/* Muted paragraph */
+.muted{color:var(--muted);font-size:0.9rem;margin:0;text-align:center}
+.muted a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* Small responsive tweaks */
+@media (max-width:420px){
+  .card{padding:18px}
+  .title{font-size:1.1rem}
+}
+
+/* Accessibility helpers */
+input[required] { box-shadow: none; }
+input:invalid{ border-color: var(--danger); }
+
+/* Optional: center the form visually */
+.container{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 56px)}
